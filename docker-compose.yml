@@ -1,0 +1,28 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cafe-backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATA_MONGODB_URI: mongodb+srv://hoangchuanks_db_user:8oD7uWW53sSPu2m1@cluster0.kqdhgk2.mongodb.net/cafe_db?retryWrites=true&w=majority&appName=Cluster0
+    networks:
+      - cafe-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: cafe-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    networks:
+      - cafe-network
+
+networks:
+  cafe-network:
+    driver: bridge
